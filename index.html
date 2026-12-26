@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something for you, Hondzzz</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: #eef4ff;
+  background:
+    radial-gradient(circle at 15% 20%, #173b65 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, #172c58 0, transparent 35%),
+    linear-gradient(135deg, #050b18, #0b1830 55%, #050b18);
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
+    radial-gradient(2px 2px at 70% 20%, #ffffff88 50%, transparent),
+    radial-gradient(1px 1px at 40% 80%, #ffffffaa 50%, transparent),
+    radial-gradient(2px 2px at 85% 65%, #ffffff88 50%, transparent),
+    radial-gradient(1px 1px at 10% 75%, #ffffff88 50%, transparent);
+  background-size: 250px 250px;
+  animation: starsMove 25s linear infinite;
+}
+
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-250px); }
+}
+
+.glow {
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(100px);
+  background: #3479c9;
+  opacity: .18;
+  pointer-events: none;
+}
+
+.glow.one { top: -100px; left: -100px; }
+.glow.two { bottom: -120px; right: -80px; }
+
+main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+  animation: appear .8s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  padding: 55px 35px;
+  border: 1px solid #ffffff20;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff12, #ffffff05);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 80px #0008;
+}
+
+.eyebrow {
+  color: #83b9f4;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 8vw, 58px);
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #f5f8ff;
+}
+
+p {
+  color: #b9c9df;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+button {
+  margin-top: 35px;
+  border: 1px solid #8abdf5;
+  color: white;
+  background: linear-gradient(135deg, #285b91, #183b68);
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 8px 30px #3479c955;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px #3479c988;
+}
+
+.audio-box {
+  margin-top: 35px;
+  padding: 22px;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  background: #ffffff0b;
+}
+
+.audio-label {
+  font-size: 12px;
+  color: #8ebff1;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+audio {
+  width: 100%;
+  height: 45px;
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #849bb9;
+}
+
+@media(max-width: 480px) {
+  .card { padding: 42px 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<main>
+
+  <section class="screen active" id="screen1">
+    <div class="card">
+      <div class="eyebrow">A little something for you</div>
+      <h1>Hey, Hondzzz.</h1>
+      <p>There's something I really need you to hear...</p>
+      <button onclick="showScreen(2)">Open this →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen2">
+    <div class="card">
+      <div class="eyebrow">A little message</div>
+      <h1>Listen for a moment.</h1>
+      <p>I'd rather let you hear it from me.</p>
+
+      <div class="audio-box">
+        <div class="audio-label">A voice message</div>
+        <audio id="voice" controls preload="metadata">
+          <source src="https://www.image2url.com/r2/default/audio/1798315314021-7612f1e4-51a8-423a-95ea-a4b7f277b3ed.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+
+      <p class="note" id="voiceStatus">Take your time.</p>
+      <button onclick="showScreen(3)">Continue →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen3">
+    <div class="card">
+      <div class="eyebrow">One last thing</div>
+      <h1>For you, Hondzzz.</h1>
+      <p>Just a little song to end this.</p>
+
+      <div class="audio-box">
+        <div class="audio-label">A song for you</div>
+        <audio id="song" controls preload="metadata">
+          <source src="https://electronic-bronze-wmippcvs.edgeone.dev/" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+
+      <p class="note">Hope you like it.</p>
+      <button onclick="showScreen(1)">Back to the beginning ↺</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function showScreen(number) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById('screen' + number).classList.add('active');
+
+  document.querySelectorAll('audio').forEach(audio => {
+    audio.pause();
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function checkAudio(id, statusId) {
+  const audio = document.getElementById(id);
+  const status = document.getElementById(statusId);
+
+  audio.addEventListener('error', () => {
+    status.textContent = 'Unable to load audio. Please check the audio link.';
+  });
+
+  audio.addEventListener('canplay', () => {
+    status.textContent = 'Ready to play.';
+  });
+}
+
+checkAudio('voice', 'voiceStatus');
+</script>
+
+</body>
+</html>
